@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Distribuciones Cocodrilo | Distribuidora de farmacia, abarrotes y hogar · Pedidos por WhatsApp</title>
+<meta name="description" content="Almacén y distribuidor de productos de farmacia, abarrotes, sueros, aceites, jarabes, pañales y artículos para el hogar. Arma tu pedido en línea y envíalo por WhatsApp.">
+<meta name="theme-color" content="#8BC53F">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Distribuciones Cocodrilo">
+<meta property="og:title" content="Distribuciones Cocodrilo | Todo el surtido para tu tienda en un solo pedido">
+<meta property="og:description" content="Abarrotes, sueros, aceites, farmacia, jarabes, pañales y hogar en un solo almacén. Arma tu lista y envíala por WhatsApp.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Distribuciones Cocodrilo | Pedidos por WhatsApp">
+<meta name="twitter:description" content="Almacén y distribución de farmacia, abarrotes y hogar. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="twitter:image" content="assets/logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238BC53F'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='800' font-size='30' fill='%230E1A0B'%3EDC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;700;800&family=Roboto+Slab:wght@700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready','hero-go')},3200);</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script defer src="script.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Distribuciones Cocodrilo","description":"Almacén y distribuidor de productos de farmacia, abarrotes, sueros, aceites, jarabes, pañales y artículos para el hogar. Pedidos por WhatsApp.","telephone":"+52 961 453 9418","image":"assets/logo.png"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Tienen tienda o mostrador?","acceptedAnswer":{"@type":"Answer","text":"Somos un almacén de distribución: no atendemos en mostrador. Todo se maneja por pedido y la forma más rápida es por WhatsApp."} },
+{"@type":"Question","name":"¿Cómo hago un pedido?","acceptedAnswer":{"@type":"Answer","text":"Arma tu lista en esta página y envíala por WhatsApp con un clic. También puedes escribirnos directamente lo que necesitas."} },
+{"@type":"Question","name":"¿Puedo pagar en la página?","acceptedAnswer":{"@type":"Answer","text":"No. La página es para armar tu pedido; el pedido se confirma por WhatsApp."} },
+{"@type":"Question","name":"¿Tienen el catálogo completo?","acceptedAnswer":{"@type":"Answer","text":"Aquí mostramos una muestra de lo que surtimos. Pide el catálogo completo por WhatsApp y te lo compartimos."} },
+{"@type":"Question","name":"¿Hacen entregas? ¿A qué zonas?","acceptedAnswer":{"@type":"Answer","text":"Distribuimos a negocios fuera del almacén. Escríbenos tu ubicación y te confirmamos si llegamos a tu zona."} },
+{"@type":"Question","name":"¿Por qué no veo productos de prescripción?","acceptedAnswer":{"@type":"Answer","text":"Mostramos una muestra de productos de uso general. Para productos de prescripción o presentaciones específicas, consúltanos por WhatsApp."} }
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ============ CARGADOR ============ -->
+<div id="loader" role="status" aria-label="Cargando Distribuciones Cocodrilo">
+  <div class="lp lp--t"></div>
+  <div class="lp lp--b"></div>
+  <div class="loader__bg">
+    <div class="loader__centro">
+      <div class="loader__logo">
+        <img class="loader__base" src="assets/logo.png" alt="" width="597" height="253">
+        <div class="loader__fill" id="lfill"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="597" height="253"></div>
+      </div>
+      <div class="loader__num" id="lcount">000 %</div>
+      <div class="loader__msg" id="lmsg">ACOMODANDO ABARROTES</div>
+    </div>
+  </div>
+</div>
+
+<div id="barra" class="barra" aria-hidden="true"></div>
+<div id="cursor" class="cursor" aria-hidden="true"></div>
+
+<!-- ============ ENCABEZADO ============ -->
+<header id="hdr" class="hdr">
+  <div class="hdr__in">
+    <a class="hdr__logo" href="#inicio" aria-label="Distribuciones Cocodrilo, inicio"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="597" height="253"></a>
+    <nav class="hdr__nav" aria-label="Principal">
+      <a href="#departamentos">Departamentos</a>
+      <a href="#pedido">Arma tu pedido</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="hdr__der">
+      <a class="chip-ped" id="chipPed" href="#pedido" hidden>Mi pedido (<span data-n>0</span>)</a>
+      <a class="btn btn--lima btn--sm hdr__cta" href="#pedido"><span>Quiero mi pedido</span><i class="arr" aria-hidden="true">→</i></a>
+      <button class="burger" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Menú móvil">
+    <a href="#departamentos" style="--i:0">Departamentos</a>
+    <a href="#pedido" style="--i:1">Arma tu pedido</a>
+    <a href="#como-pedir" style="--i:2">Cómo pedir</a>
+    <a href="#preguntas" style="--i:3">Preguntas</a>
+    <a href="#contacto" style="--i:4">Contacto</a>
+  </nav>
+  <a class="btn btn--lima menu__wa" data-wa="Hola, quiero hacer un pedido" href="#contacto"><span>Escríbenos por WhatsApp</span><i class="arr" aria-hidden="true">→</i></a>
+</div>
+
+<main id="contenido">
+
+<!-- ============ S1 HERO ============ -->
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+
+  <div class="escena" aria-hidden="true">
+    <div class="rack" id="rack"></div>
+    <div class="cubo-wrap">
+      <div class="cubo-flota">
+        <div class="cubo">
+          <div class="cara c-fr"><b>DC</b></div>
+          <div class="cara c-bk"><b>DC</b></div>
+          <div class="cara c-r"><span class="cinta-c"><em>DISTRIBUCIONES COCODRILO</em></span></div>
+          <div class="cara c-l"><span class="cinta-c"><em>DISTRIBUCIONES COCODRILO</em></span></div>
+          <div class="cara c-t"><span class="cruz-h"></span><span class="cruz-v"></span></div>
+          <div class="cara c-b"></div>
+        </div>
+      </div>
+      <div class="cubo-sombra"></div>
+    </div>
+  </div>
+
+  <a class="sello" href="#departamentos" aria-label="Ver departamentos">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+      <g class="sello__giro"><text><textPath href="#circ" textLength="272">ABARROTES · FARMACIA · JARABES · SUEROS · HOGAR ·</textPath></text></g>
+    </svg>
+    <i aria-hidden="true">↓</i>
+  </a>
+
+  <div class="hero__txt wrap">
+    <p class="eyebrow"><i class="pulso"></i>Almacén y distribución · Pedidos por WhatsApp</p>
+    <h1 id="h1"><span class="linea"><span>Todo el surtido para tu tienda,</span></span> <span class="linea"><span>en <em class="hl">un solo pedido</em>.</span></span></h1>
+    <p class="hero__sub">Abarrotes, sueros, aceites, farmacia, jarabes y más en un solo almacén. Tú eliges, nosotros surtimos y todo se confirma por WhatsApp.</p>
+    <div class="hero__cta">
+      <a class="btn btn--lima" href="#pedido"><span>Estoy listo para armar mi pedido</span><i class="arr" aria-hidden="true">→</i></a>
+      <a class="btn btn--ghost" data-wa="Hola, quiero información para surtir mi negocio" href="#contacto"><span>Escríbenos por WhatsApp</span></a>
+    </div>
+    <p class="micro">Sin registrarte · Sin pagar en la página · Pedido directo a WhatsApp</p>
+  </div>
+  <div class="scrollind" aria-hidden="true"><span class="raton"><i></i></span><span>Desliza</span></div>
+</section>
+
+<!-- ============ S2 CINTAS ============ -->
+<div class="cintas" aria-hidden="true">
+  <div class="banda banda--lima"><div class="pista" data-dir="1"><div class="grp"></div><div class="grp"></div></div></div>
+  <div class="banda banda--tinta"><div class="pista" data-dir="-1"><div class="grp"></div><div class="grp"></div></div></div>
+</div>
+
+<!-- ============ S3 MANIFIESTO ============ -->
+<section class="sec manif" id="nosotros" aria-labelledby="t-manif">
+  <div class="wrap">
+    <p class="etq reveal" id="t-manif">01 — Quiénes somos</p>
+    <p class="manif__txt" id="manifTxt">Surtir un negocio no debería ser una carrera. En Cocodrilo juntamos abarrotes, sueros, farmacia, jarabes y hogar bajo un solo proveedor, para que tu pedido salga <mark class="mk">completo</mark>, <mark class="mk">ordenado</mark> y <mark class="mk">sin vueltas</mark>.</p>
+    <ul class="mini">
+      <li class="reveal" style="--i:0">
+        <svg viewBox="0 0 48 48" aria-hidden="true" class="ic ic-caja"><path d="M8 18l16-8 16 8v18l-16 8-16-8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 18l16 8 16-8M24 26v18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path class="tapa" d="M14 14l10-5 10 5" fill="none" stroke="#8BC53F" stroke-width="3" stroke-linecap="round"/></svg>
+        <strong>Surtido amplio</strong><span>Varios departamentos con un solo proveedor.</span>
+      </li>
+      <li class="reveal" style="--i:1">
+        <svg viewBox="0 0 48 48" aria-hidden="true" class="ic ic-check"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="chk" d="M15 25l7 7 12-14" fill="none" stroke="#8BC53F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>Pedido por WhatsApp</strong><span>Armas tu lista y se escribe sola.</span>
+      </li>
+      <li class="reveal" style="--i:2">
+        <svg viewBox="0 0 48 48" aria-hidden="true" class="ic ic-ruta"><path d="M6 36c10 0 8-24 20-24 10 0 8 20 16 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 5" stroke-linecap="round"/><path class="flecha" d="M36 26l8 6-9 5" fill="none" stroke="#8BC53F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>Distribución a negocios</strong><span>Distribuimos fuera del almacén.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ S4 DEPARTAMENTOS ============ -->
+<section class="sec deptos" id="departamentos" aria-labelledby="t-dep">
+  <div class="wrap">
+    <p class="etq reveal">02 — Departamentos</p>
+    <h2 id="t-dep" class="reveal">Un almacén. Todo lo que tu mostrador necesita.</h2>
+    <p class="lead reveal">Recorre los departamentos y entra a la lista de cada uno.</p>
+  </div>
+  <div class="stack wrap">
+
+    <article class="dept dept--1" style="--i:0">
+      <div class="dept__in">
+        <div class="dept__txt">
+          <span class="dept__n">01</span>
+          <h3>Abarrotes, sueros y aguas</h3>
+          <p>Hidratación, jugos, jabones y básicos de cada día, listos por caja.</p>
+          <ul class="chips">
+            <li><button type="button" data-q="ELECTROLIT COCO 625 ML">ELECTROLIT COCO 625 ML</button></li>
+            <li><button type="button" data-q="AGUA BONAFONT 500ML C/24">AGUA BONAFONT 500ML C/24</button></li>
+            <li><button type="button" data-q="JUGO V8 C/6">JUGO V8 C/6</button></li>
+            <li><button type="button" data-q="GATORADE SURTIDO C/12 1LT">GATORADE SURTIDO C/12 1LT</button></li>
+            <li><button type="button" data-q="JABON ZOTE 400">JABON ZOTE 400</button></li>
+            <li><button type="button" data-q="ARIEL PODER Y CUIDADO 4KG">ARIEL PODER Y CUIDADO 4KG</button></li>
+            <li><button type="button" data-q="COMINO BOLSA">COMINO BOLSA</button></li>
+            <li><button type="button" data-q="AGUA MINERAL PEÑAFIEL C/12 600ML">AGUA MINERAL PEÑAFIEL C/12 600ML</button></li>
+          </ul>
+          <button class="btn btn--tinta" type="button" data-cat="abarrotes"><span>Quiero ver este departamento</span><i class="arr" aria-hidden="true">→</i></button>
+        </div>
+        <div class="dept__ill" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><clipPath id="clipGota"><path d="M100 18C100 18 64 60 64 92a36 36 0 0 0 72 0C136 60 100 18 100 18Z"/></clipPath></defs>
+            <g class="ill-float">
+              <path d="M100 18C100 18 64 60 64 92a36 36 0 0 0 72 0C136 60 100 18 100 18Z" fill="#fff" fill-opacity=".55" stroke="#0E1A0B" stroke-width="4"/>
+              <g clip-path="url(#clipGota)">
+                <rect class="nivel" x="50" y="70" width="100" height="90" fill="#2F6B1E"/>
+                <circle class="burb b1" cx="88" cy="118" r="5" fill="#fff"/>
+                <circle class="burb b2" cx="108" cy="124" r="4" fill="#fff"/>
+                <circle class="burb b3" cx="98" cy="128" r="3" fill="#fff"/>
+              </g>
+            </g>
+            <g class="cajas">
+              <rect x="36" y="146" width="60" height="42" rx="5" fill="#0E1A0B"/><rect x="104" y="146" width="60" height="42" rx="5" fill="#2F6B1E"/>
+              <path d="M36 160h60M104 160h60" stroke="#8BC53F" stroke-width="3"/><path d="M60 146v14M132 146v14" stroke="#FFC933" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="dept dept--2" style="--i:1">
+      <div class="dept__in">
+        <div class="dept__txt">
+          <span class="dept__n">02</span>
+          <h3>Aceites y lociones</h3>
+          <p>Aceites de cuidado y lociones clásicas para mostrador.</p>
+          <ul class="chips">
+            <li><button type="button" data-q="ACEITE DE ALMENDRA 55 ML">ACEITE DE ALMENDRA 55 ML</button></li>
+            <li><button type="button" data-q="ACEITE DE COCO 55 ML">ACEITE DE COCO 55 ML</button></li>
+            <li><button type="button" data-q="ACEITE DE OLIVO 120 ML">ACEITE DE OLIVO 120 ML</button></li>
+            <li><button type="button" data-q="ACEITE BEBE 120 ML JALOMA">ACEITE BEBE 120 ML JALOMA</button></li>
+            <li><button type="button" data-q="LOCION FAISAN 120 ML">LOCION FAISAN 120 ML</button></li>
+            <li><button type="button" data-q="LOCION VERDE 120 ML">LOCION VERDE 120 ML</button></li>
+            <li><button type="button" data-q="BALSAMO NEGRO 55 ML">BALSAMO NEGRO 55 ML</button></li>
+          </ul>
+          <button class="btn btn--lima" type="button" data-cat="aceites"><span>Quiero ver este departamento</span><i class="arr" aria-hidden="true">→</i></button>
+        </div>
+        <div class="dept__ill" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <ellipse cx="100" cy="156" rx="58" ry="14" fill="#8BC53F" opacity=".18"/>
+            <ellipse class="onda o1" cx="100" cy="156" rx="30" ry="8" fill="none" stroke="#8BC53F" stroke-width="3"/>
+            <ellipse class="onda o2" cx="100" cy="156" rx="30" ry="8" fill="none" stroke="#FFC933" stroke-width="3"/>
+            <path class="gota-cae" d="M100 28c0 0-16 22-16 34a16 16 0 0 0 32 0c0-12-16-34-16-34Z" fill="#8BC53F"/>
+            <path d="M70 176h60" stroke="#8BC53F" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="dept dept--3" style="--i:2">
+      <div class="dept__in">
+        <div class="dept__txt">
+          <span class="dept__n">03</span>
+          <h3>Farmacia general</h3>
+          <p>Cuidado de la piel, vitaminas y básicos de botiquín de uso general.</p>
+          <ul class="chips">
+            <li><button type="button" data-q="BEPANTHEN 30G">BEPANTHEN 30G</button></li>
+            <li><button type="button" data-q="COMPLEJO B C/30 TAB">COMPLEJO B C/30 TAB</button></li>
+            <li><button type="button" data-q="CENTRUM PERFORMANCE C/30 TAB">CENTRUM PERFORMANCE C/30 TAB</button></li>
+            <li><button type="button" data-q="CITRATO DE MAGNESIO C/30">CITRATO DE MAGNESIO C/30</button></li>
+            <li><button type="button" data-q="GASA ESTERILIZADA 10X10CM C/10">GASA ESTERILIZADA 10X10CM C/10</button></li>
+            <li><button type="button" data-q="PROTECTOR SOLAR (SERRAL) FPS 50+">PROTECTOR SOLAR (SERRAL) FPS 50+</button></li>
+            <li><button type="button" data-q="COLAGENO C/30 TAB">COLAGENO C/30 TAB</button></li>
+          </ul>
+          <button class="btn btn--tinta" type="button" data-cat="farmacia"><span>Quiero ver este departamento</span><i class="arr" aria-hidden="true">→</i></button>
+        </div>
+        <div class="dept__ill" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="74" fill="none" stroke="#2F6B1E" stroke-width="1.5" stroke-dasharray="3 7" opacity=".5"/>
+            <g class="cruz"><path d="M82 62h36v20h20v36h-20v20H82v-20H62V82h20z" fill="#2F6B1E"/><path d="M100 80v40M80 100h40" stroke="#8BC53F" stroke-width="6" stroke-linecap="round"/></g>
+            <g class="orbita">
+              <g transform="translate(100 24) rotate(40)"><rect x="-18" y="-8" width="36" height="16" rx="8" fill="#8BC53F"/><rect x="0" y="-8" width="18" height="16" rx="8" fill="#0E1A0B"/></g>
+              <g transform="translate(100 176) rotate(-50)"><rect x="-18" y="-8" width="36" height="16" rx="8" fill="#FFC933"/><rect x="0" y="-8" width="18" height="16" rx="8" fill="#2F6B1E"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="dept dept--4" style="--i:3">
+      <div class="dept__in">
+        <div class="dept__txt">
+          <span class="dept__n">04</span>
+          <h3>Inyecciones</h3>
+          <p>Presentaciones para surtido de farmacia. Por su naturaleza, las atendemos directo por WhatsApp.</p>
+          <p class="aviso">Atención directa · Consulta disponibilidad con una persona, sin listas públicas.</p>
+          <a class="btn btn--lima" data-wa="Hola, quiero consultar disponibilidad de inyecciones" href="#contacto"><span>Consultar disponibilidad por WhatsApp</span><i class="arr" aria-hidden="true">→</i></a>
+        </div>
+        <div class="dept__ill" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><clipPath id="clipAmp"><path d="M84 66h32v62c0 14-8 24-16 42-8-18-16-28-16-42Z"/></clipPath></defs>
+            <rect x="80" y="30" width="40" height="30" rx="7" fill="#fff"/><rect x="88" y="58" width="24" height="10" fill="#fff"/>
+            <path d="M84 66h32v62c0 14-8 24-16 42-8-18-16-28-16-42Z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+            <g clip-path="url(#clipAmp)"><rect class="nivel2" x="70" y="100" width="60" height="90" fill="#8BC53F"/></g>
+            <path d="M126 90h14M126 110h10M126 130h14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <circle cx="46" cy="60" r="4" fill="#8BC53F" class="burb b1"/><circle cx="156" cy="150" r="5" fill="#FFC933" class="burb b2"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="dept dept--5" style="--i:4">
+      <div class="dept__in">
+        <div class="dept__txt">
+          <span class="dept__n">05</span>
+          <h3>Jarabes</h3>
+          <p>Presentaciones para toda la familia.</p>
+          <ul class="chips">
+            <li><button type="button" data-q="PULMO NIÑO 240 ML">PULMO NIÑO 240 ML</button></li>
+            <li><button type="button" data-q="ADEVIT 260ML">ADEVIT 260ML</button></li>
+            <li><button type="button" data-q="ANIMALIN HIERRO 240 ML">ANIMALIN HIERRO 240 ML</button></li>
+            <li><button type="button" data-q="PULMO CALCIO 240 ML">PULMO CALCIO 240 ML</button></li>
+            <li><button type="button" data-q="AFLUSIL 120 ML JARABE">AFLUSIL 120 ML JARABE</button></li>
+            <li><button type="button" data-q="ADVIL SUSPENSION 100ML">ADVIL SUSPENSION 100ML</button></li>
+          </ul>
+          <button class="btn btn--tinta" type="button" data-cat="jarabes"><span>Quiero ver este departamento</span><i class="arr" aria-hidden="true">→</i></button>
+        </div>
+        <div class="dept__ill" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <rect x="82" y="26" width="36" height="20" rx="5" fill="#0E1A0B"/>
+            <rect x="88" y="44" width="24" height="16" fill="#0E1A0B" opacity=".85"/>
+            <rect x="60" y="60" width="80" height="116" rx="16" fill="#fff" stroke="#0E1A0B" stroke-width="4"/>
+            <rect x="60" y="104" width="80" height="50" fill="#0E1A0B"/>
+            <text x="100" y="135" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#FFC933">JARABE</text>
+            <path d="M72 84h56" stroke="#E8A400" stroke-width="6" stroke-linecap="round"/>
+            <g class="cuchara"><path d="M168 54L150 96" stroke="#0E1A0B" stroke-width="5" stroke-linecap="round"/><ellipse cx="147" cy="104" rx="11" ry="15" transform="rotate(25 147 104)" fill="#2F6B1E"/></g>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="dept dept--6" style="--i:5">
+      <div class="dept__in">
+        <div class="dept__txt">
+          <span class="dept__n">06</span>
+          <h3>Pañales y cuidado personal</h3>
+          <p>Del bebé al adulto, y el aseo diario.</p>
+          <ul class="chips">
+            <li><button type="button" data-q="PAÑAL SUAVELASTIC C/40 ETAPA 7">PAÑAL SUAVELASTIC C/40 ETAPA 7</button></li>
+            <li><button type="button" data-q="DIAPRO PAÑAL ADULTO MEDIANO C/10 PZS">DIAPRO PAÑAL ADULTO MEDIANO C/10 PZS</button></li>
+            <li><button type="button" data-q="PAÑAL XG C/30">PAÑAL XG C/30</button></li>
+            <li><button type="button" data-q="PALMOLIVE CLASICO 100G">PALMOLIVE CLASICO 100G</button></li>
+            <li><button type="button" data-q="COLGATE TOTAL 12 50ML C/12">COLGATE TOTAL 12 50ML C/12</button></li>
+            <li><button type="button" data-q="JABON LIQUIDO EQUATE 500ML">JABON LIQUIDO EQUATE 500ML</button></li>
+          </ul>
+          <button class="btn btn--tinta" type="button" data-cat="panales"><span>Quiero ver este departamento</span><i class="arr" aria-hidden="true">→</i></button>
+        </div>
+        <div class="dept__ill" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <rect x="36" y="56" width="128" height="112" rx="16" fill="#fff" stroke="#2F6B1E" stroke-width="4"/>
+            <path d="M36 88h128" stroke="#2F6B1E" stroke-width="4"/><rect x="82" y="66" width="36" height="12" rx="6" fill="#8BC53F"/>
+            <g class="late"><path d="M100 150c-24-16-34-28-34-42a20 20 0 0 1 34-14 20 20 0 0 1 34 14c0 14-10 26-34 42Z" fill="#2F6B1E"/></g>
+            <circle cx="168" cy="40" r="6" fill="#8BC53F" class="burb b1"/><circle cx="30" cy="40" r="4" fill="#FFC933" class="burb b2"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="dept dept--7" style="--i:6">
+      <div class="dept__in">
+        <div class="dept__txt">
+          <span class="dept__n">07</span>
+          <h3>Hogar, ferretería y papelería</h3>
+          <p>Focos, cintas, herramientas y útiles que siempre se necesitan.</p>
+          <ul class="chips">
+            <li><button type="button" data-q="FOCO AHORRADOR 10W C/10">FOCO AHORRADOR 10W C/10</button></li>
+            <li><button type="button" data-q="FOCO LED 60 WATS">FOCO LED 60 WATS</button></li>
+            <li><button type="button" data-q="CINTA YUREX C/50">CINTA YUREX C/50</button></li>
+            <li><button type="button" data-q="FLEXOMETRO 5 MTS">FLEXOMETRO 5 MTS</button></li>
+            <li><button type="button" data-q="PISTOLA SILICON NORMAL">PISTOLA SILICON NORMAL</button></li>
+            <li><button type="button" data-q="LAPICERO TINTA GEL C/10">LAPICERO TINTA GEL C/10</button></li>
+            <li><button type="button" data-q="CUTER GRANDE C/12">CUTER GRANDE C/12</button></li>
+          </ul>
+          <button class="btn btn--lima" type="button" data-cat="hogar"><span>Quiero ver este departamento</span><i class="arr" aria-hidden="true">→</i></button>
+        </div>
+        <div class="dept__ill" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle class="halo" cx="100" cy="86" r="62" fill="#FFC933" opacity=".25"/>
+            <g class="rayos" stroke="#FFC933" stroke-width="5" stroke-linecap="round">
+              <path d="M100 6v18M100 148v-0M30 86H12M188 86h-18M50 36L38 24M150 36l12-12M50 136l-12 12M150 136l12 12"/>
+            </g>
+            <path d="M100 30a44 44 0 0 0-22 82v14h44v-14a44 44 0 0 0-22-82Z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="4"/>
+            <path class="vidrio" d="M100 30a44 44 0 0 0-22 82v14h44v-14a44 44 0 0 0-22-82Z" fill="#FFC933"/>
+            <rect x="78" y="128" width="44" height="12" rx="3" fill="#fff"/><rect x="84" y="142" width="32" height="12" rx="3" fill="#fff" opacity=".8"/><rect x="92" y="156" width="16" height="10" rx="3" fill="#8BC53F"/>
+            <path d="M88 96l12-18 12 18" fill="none" stroke="#0E1A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ S5 CARRUSEL 3D ============ -->
+<section class="sec lista" id="lista" aria-labelledby="t-lista">
+  <div class="wrap centro">
+    <p class="etq etq--l">03 — Un vistazo a la lista</p>
+    <h2 id="t-lista">Gira la lista. Encuentra lo tuyo.</h2>
+    <p class="lead lead--l">Una muestra de lo que surtimos. El catálogo completo te lo compartimos por WhatsApp.</p>
+  </div>
+  <div class="car" id="car" aria-hidden="true">
+    <div class="car__escena">
+      <div class="anillo" id="anillo">
+        <div class="t3d" style="--i:0;--c:#8BC53F"><i></i><small>Sueros</small><b>ELECTROLIT COCO 625 ML</b><em>01</em></div>
+        <div class="t3d" style="--i:1;--c:#8BC53F"><i></i><small>Aguas</small><b>AGUA BONAFONT 500ML C/24</b><em>02</em></div>
+        <div class="t3d" style="--i:2;--c:#2F6B1E"><i></i><small>Farmacia</small><b>BEPANTHEN 30G</b><em>03</em></div>
+        <div class="t3d" style="--i:3;--c:#2F6B1E"><i></i><small>Farmacia</small><b>COMPLEJO B C/30 TAB</b><em>04</em></div>
+        <div class="t3d" style="--i:4;--c:#FFC933"><i></i><small>Aceites</small><b>ACEITE DE ALMENDRA 55 ML</b><em>05</em></div>
+        <div class="t3d" style="--i:5;--c:#FFC933"><i></i><small>Lociones</small><b>LOCION FAISAN 120 ML</b><em>06</em></div>
+        <div class="t3d" style="--i:6;--c:#E8A400"><i></i><small>Jarabes</small><b>PULMO NIÑO 240 ML</b><em>07</em></div>
+        <div class="t3d" style="--i:7;--c:#5FA8A0"><i></i><small>Pañales</small><b>PAÑAL SUAVELASTIC C/40 ETAPA 7</b><em>08</em></div>
+        <div class="t3d" style="--i:8;--c:#fff"><i></i><small>Hogar</small><b>FOCO AHORRADOR 10W C/10</b><em>09</em></div>
+        <div class="t3d" style="--i:9;--c:#fff"><i></i><small>Ferretería</small><b>CINTA YUREX C/50</b><em>10</em></div>
+      </div>
+    </div>
+  </div>
+  <ul class="sr-only">
+    <li>ELECTROLIT COCO 625 ML (sueros)</li><li>AGUA BONAFONT 500ML C/24 (aguas)</li><li>BEPANTHEN 30G (farmacia)</li><li>COMPLEJO B C/30 TAB (farmacia)</li><li>ACEITE DE ALMENDRA 55 ML (aceites)</li><li>LOCION FAISAN 120 ML (lociones)</li><li>PULMO NIÑO 240 ML (jarabes)</li><li>PAÑAL SUAVELASTIC C/40 ETAPA 7 (pañales)</li><li>FOCO AHORRADOR 10W C/10 (hogar)</li><li>CINTA YUREX C/50 (ferretería)</li>
+  </ul>
+  <div class="wrap centro">
+    <div class="riel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <a class="btn btn--lima reveal" data-wa="Hola, me gustaría recibir el catálogo completo" href="#contacto"><span>Quiero el catálogo completo</span><i class="arr" aria-hidden="true">→</i></a>
+  </div>
+</section>
+
+<!-- ============ S6 MARCO CINEMATOGRÁFICO ============ -->
+<section class="expande" id="almacen" aria-labelledby="t-alm">
+  <div class="expande__fijo">
+    <div class="expande__marco">
+      <div class="expande__foto">
+        <div class="respaldo-foto" aria-hidden="true"><b>DC</b></div>
+        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&amp;fit=crop&amp;w=1200&amp;q=65" alt="Estantes de un almacén de distribución con cajas ordenadas" loading="lazy" decoding="async" onerror="this.remove()">
+      </div>
+      <div class="expande__vel"></div>
+      <div class="expande__cont">
+        <div class="expande__txt">
+          <p class="etq etq--l rv">04 — Del almacén a tu tienda</p>
+          <h2 id="t-alm" class="rv">Tu pedido sale de nuestro almacén y llega a tu tienda.</h2>
+          <p class="lead lead--l rv">No tenemos mostrador: somos un almacén de distribución. Por eso todo se hace por pedido, directo y sin fila.</p>
+          <ul class="chips2 rv">
+            <li>Surtido en un solo lugar</li><li>Pedido por WhatsApp</li><li>Distribución a negocios (consulta tu zona)</li>
+          </ul>
+          <a class="btn btn--lima rv" data-wa="Hola, quiero hablar de cómo surtir mi negocio" href="#contacto"><span>Hablemos de mi surtido</span><i class="arr" aria-hidden="true">→</i></a>
+        </div>
+        <div class="ruta rv" aria-hidden="true">
+          <svg viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid meet">
+            <path id="rutaFondo" d="M70 84C250 12 380 132 520 82S800 22 930 80" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+            <path id="rutaPath" d="M70 84C250 12 380 132 520 82S800 22 930 80" fill="none" stroke="#8BC53F" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+            <g transform="translate(70 84)"><circle r="30" fill="#8BC53F"/><text y="9" text-anchor="middle" font-family="Roboto Slab, serif" font-weight="800" font-size="24" fill="#0E1A0B">DC</text></g>
+            <text x="70" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#fff" letter-spacing="1.5">ALMACÉN</text>
+            <g transform="translate(930 80)">
+              <circle class="anillo-fin" r="30" fill="none" stroke="#8BC53F" stroke-width="3"/>
+              <circle r="26" fill="#0E1A0B" stroke="#8BC53F" stroke-width="3"/>
+              <path d="M-12 -2l3-10h18l3 10v14h-24zM-12 -2h24M-4 12v-8h8v8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+            </g>
+            <text x="930" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#fff" letter-spacing="1.5">TU TIENDA</text>
+            <g id="camion" transform="translate(500 82)">
+              <g transform="translate(-24 -26)">
+                <rect x="0" y="0" width="30" height="22" rx="3" fill="#8BC53F"/>
+                <path d="M30 6h12l8 8v8H30z" fill="#FFC933"/>
+                <rect x="34" y="9" width="8" height="6" fill="#0E1A0B" opacity=".7"/>
+                <g class="rueda"><circle cx="10" cy="24" r="6" fill="#0E1A0B"/><path d="M10 19v10M5 24h10" stroke="#fff" stroke-width="1.5"/></g>
+                <g class="rueda"><circle cx="40" cy="24" r="6" fill="#0E1A0B"/><path d="M40 19v10M35 24h10" stroke="#fff" stroke-width="1.5"/></g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S7 ARMA TU PEDIDO ============ -->
+<section class="sec pedido" id="pedido" aria-labelledby="t-ped">
+  <div class="wrap">
+    <p class="etq reveal">05 — Arma tu pedido</p>
+    <h2 id="t-ped" class="reveal">Elige lo que necesitas. Nosotros lo surtimos.</h2>
+    <p class="lead reveal">Agrega productos a tu lista y envíala por WhatsApp con un clic. Sin registros ni pagos en la página.</p>
+
+    <div class="ped">
+      <div class="ped__main">
+        <div class="buscador">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Busca: electrolit, aceite, foco…" autocomplete="off" aria-label="Buscar producto">
+          <button type="button" id="qClear" aria-label="Limpiar búsqueda" hidden>×</button>
+        </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Departamentos">
+          <button type="button" data-cat="todo" aria-pressed="true">Todo</button>
+          <button type="button" data-cat="abarrotes" aria-pressed="false">Abarrotes, sueros y aguas</button>
+          <button type="button" data-cat="aceites" aria-pressed="false">Aceites y lociones</button>
+          <button type="button" data-cat="farmacia" aria-pressed="false">Farmacia general</button>
+          <button type="button" data-cat="jarabes" aria-pressed="false">Jarabes</button>
+          <button type="button" data-cat="panales" aria-pressed="false">Pañales y cuidado</button>
+          <button type="button" data-cat="hogar" aria-pressed="false">Hogar y ferretería</button>
+          <button type="button" data-cat="inyecciones" aria-pressed="false">Inyecciones</button>
+        </div>
+        <p class="estado-res" id="resCount" aria-live="polite"></p>
+        <div class="grid-prod" id="gridProd"></div>
+        <div class="vacio" id="vacio" hidden>
+          <p>No está en la muestra, pero puede que lo tengamos. Pregúntanos.</p>
+          <a class="btn btn--lima" id="vacioWa" href="#contacto" data-wa=""><span>Preguntar por WhatsApp</span><i class="arr" aria-hidden="true">→</i></a>
+        </div>
+        <div class="vacio" id="inyPanel" hidden>
+          <p><strong>Los productos de prescripción los atendemos directo.</strong><br>Escríbenos qué presentación buscas y te confirmamos disponibilidad.</p>
+          <a class="btn btn--lima" data-wa="Hola, quiero consultar disponibilidad de inyecciones" href="#contacto"><span>Consultar por WhatsApp</span><i class="arr" aria-hidden="true">→</i></a>
+        </div>
+        <noscript><p class="vacio">Activa JavaScript para armar tu lista, o escríbenos por WhatsApp al 961 453 9418.</p></noscript>
+      </div>
+
+      <aside class="mp" id="mp" aria-label="Mi pedido">
+        <div class="mp__grip" id="mpGrip" aria-hidden="true"><i></i></div>
+        <div class="mp__hd">
+          <h3>Mi pedido</h3>
+          <span class="cnt" id="cntPanel" aria-live="polite"><b data-n>0</b> productos</span>
+          <button type="button" class="mp__x" id="mpClose" aria-label="Cerrar mi pedido">×</button>
+        </div>
+        <ul class="mp__list" id="mpList"></ul>
+        <p class="mp__vacio" id="mpVacio">Aún no agregas productos. Elige de la lista y aparecerán aquí.</p>
+        <label class="mp__notas">Notas (opcional)
+          <textarea id="notas" rows="2" placeholder="Ej. marca, presentación o fecha de entrega"></textarea>
+        </label>
+        <button type="button" class="btn btn--lima mp__send" id="mpSend" data-send disabled><span>Enviar mi pedido por WhatsApp</span><i class="arr" aria-hidden="true">→</i></button>
+        <p class="mp__ayuda" id="mpAyuda">Agrega al menos un producto.</p>
+        <p class="mp__ayuda">Tu lista se guarda en este navegador.</p>
+      </aside>
+    </div>
+  </div>
+  <div class="sheet-bk" id="sheetBk"></div>
+  <button type="button" class="barra-ped" id="barraPed" aria-label="Abrir mi pedido"><span>Mi pedido · <b data-n>0</b> productos</span><span class="cnt-b" id="cntBar" data-n>0</span></button>
+</section>
+
+<!-- ============ S8 CÓMO PEDIR ============ -->
+<section class="sec como" id="como-pedir" aria-labelledby="t-como">
+  <div class="wrap">
+    <p class="etq reveal">06 — Cómo pedir</p>
+    <h2 id="t-como" class="reveal">Cuatro pasos. Cero vueltas.</h2>
+    <div class="como__grid">
+      <div class="como__tel">
+        <div class="tel" id="tel">
+          <div class="tel__nch"></div>
+          <div class="tel__hd"><span class="av">DC</span><div><b>Distribuciones Cocodrilo</b><small>en línea</small></div></div>
+          <div class="tel__chat" id="chat">
+            <div class="gl gl--c" data-n="1">Hola, quiero hacer un pedido 👋</div>
+            <div class="gl gl--c gl--lista" data-n="2">2 × ELECTROLIT COCO 625 ML<br>1 × AGUA BONAFONT 500ML C/24</div>
+            <div class="gl gl--t" data-n="3t"><i></i><i></i><i></i></div>
+            <div class="gl gl--d" data-n="3">¡Recibido! Te confirmamos tu pedido.</div>
+            <div class="gl gl--t" data-n="4t"><i></i><i></i><i></i></div>
+            <div class="gl gl--d" data-n="4">Listo para entrega 🚚</div>
+          </div>
+        </div>
+        <p class="tel__rot">Ejemplo ilustrativo</p>
+      </div>
+      <div class="pasos" id="pasos">
+        <div class="pasos__linea" aria-hidden="true"><i id="lineaFill"></i><b id="lineaDot"></b></div>
+        <article class="paso" data-s="1"><span class="num">01</span><div><h3>Mira lo que manejamos</h3><p>Recorre los departamentos o busca un producto.</p></div></article>
+        <article class="paso" data-s="2"><span class="num">02</span><div><h3>Arma tu lista</h3><p>Agrega productos y cantidades en segundos.</p></div></article>
+        <article class="paso" data-s="3"><span class="num">03</span><div><h3>Envíala por WhatsApp</h3><p>Un clic y tu pedido llega escrito, sin teclear.</p></div></article>
+        <article class="paso" data-s="4"><span class="num">04</span><div><h3>Nosotros lo surtimos</h3><p>Confirmamos tu pedido y lo preparamos para entrega.</p></div></article>
+      </div>
+    </div>
+    <div class="centro"><a class="btn btn--tinta reveal" href="#pedido"><span>Ya sé qué necesito, vamos</span><i class="arr" aria-hidden="true">→</i></a></div>
+  </div>
+</section>
+
+<!-- ============ S9 POR QUÉ COCODRILO ============ -->
+<section class="sec porque" id="cocodrilo" aria-labelledby="t-porq">
+  <div class="porque__luz" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="etq etq--l reveal">07 — Por qué Cocodrilo</p>
+    <h2 id="t-porq" class="reveal">Paciencia de cocodrilo. Pedidos que llegan completos.</h2>
+    <div class="bento" id="bento">
+      <article class="tile tile--a pre" style="--i:0">
+        <div class="tile__vis"><div class="pila" id="pila"><span>ABARROTES</span><span>FARMACIA</span><span>JARABES</span><span>SUEROS Y AGUAS</span><span>ACEITES</span><span>HOGAR</span></div></div>
+        <h3>Un solo proveedor, muchos departamentos</h3><p>Seis familias de producto en un mismo pedido.</p>
+      </article>
+      <article class="tile tile--b pre" style="--i:1">
+        <div class="slot" aria-hidden="true"><div class="slot__pista"><span>C/6</span><span>C/12</span><span>C/15</span><span>C/24</span><span>C/28</span><span>C/100</span><span>C/6</span></div></div>
+        <h3>Presentaciones por caja</h3><p>Surtido listo para tu mostrador.</p>
+      </article>
+      <article class="tile tile--c pre" style="--i:2">
+        <div class="burb-chat" aria-hidden="true"><span class="bb b1">Quiero surtir mi tienda</span><span class="bb b2">¡Listo, ya lo armamos!</span><span class="bb b3">Gracias 👍</span></div>
+        <h3>Pedido sin fila</h3><p>Todo por WhatsApp, a tu ritmo.</p>
+      </article>
+      <article class="tile tile--d pre" style="--i:3">
+        <div class="camino" aria-hidden="true"><span class="via"></span>
+          <svg class="cam" viewBox="0 0 60 34"><rect x="0" y="4" width="34" height="22" rx="3" fill="#8BC53F"/><path d="M34 10h12l8 8v8H34z" fill="#FFC933"/><circle cx="12" cy="28" r="5" fill="#fff"/><circle cx="44" cy="28" r="5" fill="#fff"/></svg>
+        </div>
+        <h3>Distribución a negocios</h3><p>Escríbenos tu zona y confirmamos.</p>
+      </article>
+      <article class="tile tile--e pre" style="--i:4">
+        <ul class="checks" aria-hidden="true">
+          <li><svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="#8BC53F" stroke-width="2"/><path class="ck" d="M5 10.5l3.4 3.4L15 7" fill="none" stroke="#8BC53F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Electrolit coco</li>
+          <li><svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="#8BC53F" stroke-width="2"/><path class="ck" d="M5 10.5l3.4 3.4L15 7" fill="none" stroke="#8BC53F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Foco ahorrador</li>
+          <li><svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="#8BC53F" stroke-width="2"/><path class="ck" d="M5 10.5l3.4 3.4L15 7" fill="none" stroke="#8BC53F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pañal etapa 7</li>
+        </ul>
+        <h3>Tu lista se queda contigo</h3><p>Guardamos tu pedido en tu navegador para que lo repitas.</p>
+      </article>
+      <article class="tile tile--f pre" style="--i:5">
+        <div class="av-pulso" aria-hidden="true"><i></i><span>DC</span></div>
+        <h3>Atención directa</h3><p>Hablas con una persona por WhatsApp, no con un formulario eterno.</p>
+      </article>
+    </div>
+    <div class="centro"><a class="btn btn--lima reveal" href="#contacto"><span>Quiero surtirme con Cocodrilo</span><i class="arr" aria-hidden="true">→</i></a></div>
+  </div>
+</section>
+
+<!-- ============ S10 FAQ ============ -->
+<section class="sec faq" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap faq__grid">
+    <div class="faq__izq">
+      <p class="etq reveal">Preguntas</p>
+      <h2 id="t-faq" class="reveal">Lo que suelen preguntarnos</h2>
+      <p class="lead reveal">Si no encuentras tu duda aquí, escríbenos: te respondemos por WhatsApp.</p>
+    </div>
+    <div class="faq__der">
+      <details class="reveal"><summary>¿Tienen tienda o mostrador?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Somos un almacén de distribución: no atendemos en mostrador. Todo se maneja por pedido y la forma más rápida es por WhatsApp.</p></div></div></details>
+      <details class="reveal"><summary>¿Cómo hago un pedido?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Arma tu lista en esta página y envíala por WhatsApp con un clic. También puedes escribirnos directamente lo que necesitas.</p></div></div></details>
+      <details class="reveal"><summary>¿Puedo pagar en la página?<i aria-hidden="true"></i></summary><div class="fb"><div><p>No. La página es para armar tu pedido; el pedido se confirma por WhatsApp.</p></div></div></details>
+      <details class="reveal"><summary>¿Tienen el catálogo completo?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Aquí mostramos una muestra de lo que surtimos. Pide el catálogo completo por WhatsApp y te lo compartimos.</p></div></div></details>
+      <details class="reveal"><summary>¿Hacen entregas? ¿A qué zonas?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Distribuimos a negocios fuera del almacén. Escríbenos tu ubicación y te confirmamos si llegamos a tu zona.</p></div></div></details>
+      <details class="reveal"><summary>¿Por qué no veo productos de prescripción?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Mostramos una muestra de productos de uso general. Para productos de prescripción o presentaciones específicas, consúltanos por WhatsApp.</p></div></div></details>
+      <a class="btn btn--tinta reveal" data-wa="Hola, me quedó una duda" href="#contacto"><span>Me quedó una duda, pregunto por WhatsApp</span><i class="arr" aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S11 CONTACTO ============ -->
+<section class="contacto" id="contacto" aria-labelledby="t-con">
+  <div class="mono-gigante" id="monoG" aria-hidden="true">DC</div>
+  <div class="wrap contacto__in">
+    <div class="contacto__txt">
+      <p class="etq reveal">08 — Último paso</p>
+      <h2 id="t-con" class="reveal">¿Listo para surtir tu tienda?</h2>
+      <p class="lead reveal">Cuéntanos qué necesitas y te respondemos por WhatsApp.</p>
+      <p class="llamar reveal">¿Prefieres llamar? <a href="tel:+529614539418">961 453 9418</a></p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="campo">
+        <input id="fNombre" name="nombre" type="text" placeholder=" " autocomplete="name" required>
+        <label for="fNombre">Nombre</label>
+        <span class="err" id="eNombre" role="alert"></span>
+      </div>
+      <div class="campo campo--sel">
+        <select id="fTipo" name="tipo" required>
+          <option value="">Selecciona…</option>
+          <option>Farmacia</option><option>Tienda de abarrotes</option><option>Consultorio o clínica</option><option>Ferretería o papelería</option><option>Otro</option>
+        </select>
+        <label for="fTipo">Tipo de negocio</label>
+        <span class="err" id="eTipo" role="alert"></span>
+      </div>
+      <div class="campo campo--full">
+        <textarea id="fMsg" name="msg" rows="4" placeholder=" "></textarea>
+        <label for="fMsg">¿Qué necesitas surtir?</label>
+        <span class="err" id="eMsg" role="alert"></span>
+        <p class="nota-lista" id="notaLista" hidden></p>
+      </div>
+      <button class="btn btn--tinta campo--full" type="submit" data-send><span>Sí, quiero surtir mi negocio</span><i class="arr" aria-hidden="true">→</i></button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ S12 FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__marca">
+      <a class="pastilla" href="#inicio" aria-label="Distribuciones Cocodrilo"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="597" height="253" loading="lazy"></a>
+      <p>Almacén y distribución para tu tienda</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <a href="#departamentos">Departamentos</a>
+      <a href="#pedido">Arma tu pedido</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="foot__con">
+      <p class="etq etq--l">WhatsApp y teléfono</p>
+      <a class="foot__tel" href="tel:+529614539418">961 453 9418</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="foot__aviso">Pedidos por WhatsApp. Sin atención en mostrador. · Mostramos una muestra de productos; consulta disponibilidad.</p>
+  </div>
+  <div class="foot__gigante" aria-hidden="true"><span id="footPal">COCODRILO</span></div>
+  <div class="wrap"><p class="foot__copy">© 2026 Distribuciones Cocodrilo</p></div>
+</footer>
+
+<!-- ============ FLOTANTE WHATSAPP ============ -->
+<div class="fab" id="fab">
+  <span class="fab__tip" id="fabTip">¿Armamos tu pedido?</span>
+  <a class="fab__btn" data-wa="Hola, quiero hacer un pedido" href="#contacto" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.56 4.2 1.62 6.02L4 28l7.1-1.86a12 12 0 0 0 4.94 1.06C22.68 27.2 28.08 21.8 28.08 15.16 28.08 8.4 22.68 3 16.04 3Zm0 21.9c-1.74 0-3.44-.48-4.92-1.36l-.36-.2-3.7.96.98-3.6-.24-.38a9.8 9.8 0 0 1-1.5-5.2c0-5.44 4.44-9.86 9.9-9.86s9.88 4.42 9.88 9.86-4.44 9.78-10.04 9.78Zm5.4-7.34c-.3-.14-1.76-.86-2.02-.96-.28-.1-.46-.14-.66.14-.2.3-.76.96-.94 1.16-.16.2-.34.22-.64.08-.3-.14-1.26-.46-2.4-1.48-.88-.8-1.48-1.76-1.66-2.06-.16-.3-.02-.46.14-.6.14-.14.3-.34.44-.5.14-.18.2-.3.3-.5.1-.2.04-.38-.02-.52-.08-.14-.66-1.6-.9-2.18-.24-.58-.48-.5-.66-.5h-.56c-.2 0-.52.08-.8.38s-1.04 1.02-1.04 2.48 1.06 2.88 1.2 3.08c.16.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.22 1.36.2 1.88.12.58-.08 1.76-.72 2-1.42.26-.7.26-1.28.18-1.4-.06-.12-.26-.2-.56-.34Z"/></svg>
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
