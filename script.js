@@ -29,7 +29,8 @@ const WHATSAPP_NUMBER = "529614539418";
     farmacia: { n: "Farmacia general", c: "Farmacia", dot: "#2F6B1E" },
     jarabes: { n: "Jarabes", c: "Jarabes", dot: "#E8A400" },
     panales: { n: "Pañales y cuidado", c: "Pañales", dot: "#5FA8A0" },
-    hogar: { n: "Hogar y ferretería", c: "Hogar", dot: "#0E1A0B" }
+    hogar: { n: "Hogar y ferretería", c: "Hogar", dot: "#0E1A0B" },
+    medicamentos: { n: "Medicamentos", c: "Medicamento", dot: "#1E7B6B" } // lista completa del Excel del cliente (catalogo.js, carga diferida)
   };
   const RAW = {
     abarrotes: ["ELECTROLIT COCO 625 ML", "ELECTROLIT FRESA 625 ML", "ELECTROLIT MORA AZUL 625ML", "ELECTROLIT UVA 625 ML", "ELECTROLIT 0 AZUCAR 625ML", "GATORADE SURTIDO C/12 1LT", "SPORADE 500ML C/12", "AGUA 1.5 LTS C/15", "AGUA 500ML C/28", "AGUA BONAFONT 500ML C/24", "AGUA MINERAL PEÑAFIEL C/12 600ML", "JUGO ADES 1LT C/6", "JUGO V8 C/6", "JUMEX C/24 SURTIDO 200ML", "BEBIDA ARIZONA SABOR 460 ML", "JABON ZOTE 400", "JABON VIVA 4.5KG", "ARIEL PODER Y CUIDADO 4KG", "HEAD SHOULDERS 650ML", "SAVILE SHAMPOO 700ML", "COLGATE TRIPLE ACCION 75ML", "COMINO BOLSA", "LIBRETAS CUADROS 90 HOJAS", "GLOBO #9 C/100"],
@@ -275,7 +276,7 @@ const WHATSAPP_NUMBER = "529614539418";
     });
   }
   function irAPedido(cat, q) {
-    setCat(cat || "todo", true); qIn.value = q || ""; filtro.q = q || ""; qClear.hidden = !q; render();
+    setCat(cat || "todo", true); qIn.value = q || ""; filtro.q = q || ""; qClear.hidden = !q; pedirMed(); render();
     const sec = $("#pedido");
     if (sec) sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
@@ -439,15 +440,20 @@ const WHATSAPP_NUMBER = "529614539418";
      ========================================================= */
   const KEY = "cocodrilo-pedido-v1";
   const cart = new Map();
-  const filtro = { cat: "todo", q: "" };
-  const grid = $("#gridProd"), qIn = $("#q"), qClear = $("#qClear"), tabs = $$("#tabs button");
+  const PAGE = 60; // tarjetas por tanda: la lista completa trae miles de productos
+  const filtro = { cat: "todo", q: "", lim: PAGE };
+  const grid = $("#gridProd"), qIn = $("#q"), qClear = $("#qClear"), tabs = $$("#tabs button"), mas = $("#mas");
   const resCount = $("#resCount"), vacio = $("#vacio"), inyPanel = $("#inyPanel"), vacioWa = $("#vacioWa");
   const mp = $("#mp"), mpList = $("#mpList"), mpVacio = $("#mpVacio"), mpSend = $("#mpSend"), mpAyuda = $("#mpAyuda"), notas = $("#notas");
   const sheetBk = $("#sheetBk"), barraPed = $("#barraPed"), chipPed = $("#chipPed");
 
   try {
     const o = JSON.parse(localStorage.getItem(KEY) || "{}");
-    Object.keys(o).forEach((id) => { if (PMAP[id]) cart.set(id, clamp(parseInt(o[id], 10) || 1, 1, 999)); });
+    Object.keys(o).forEach((id) => {
+      // los medicamentos llevan su nombre en el id («med|NOMBRE|LAB»): se restauran sin esperar a catalogo.js
+      if (!PMAP[id] && id.startsWith("med|")) { const a = id.split("|"); PMAP[id] = { id, cat: "medicamentos", nombre: a.slice(1, -1).join("|"), lab: a[a.length - 1] }; }
+      if (PMAP[id]) cart.set(id, clamp(parseInt(o[id], 10) || 1, 1, 999));
+    });
   } catch (_) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(cart))); } catch (_) {} };
 
@@ -458,18 +464,78 @@ const WHATSAPP_NUMBER = "529614539418";
     if (act && !silent) act.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }
   function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-  function render() {
-    if (!grid) return;
-    const q = norm(filtro.q.trim());
-    inyPanel.hidden = filtro.cat !== "inyecciones";
-    if (filtro.cat === "inyecciones") { grid.innerHTML = ""; vacio.hidden = true; resCount.textContent = ""; return; }
-    const lista = PRODUCTOS.filter((p) => (filtro.cat === "todo" || p.cat === filtro.cat) && (!q || norm(p.nombre).includes(q) || norm(CATS[p.cat].n).includes(q)));
-    grid.innerHTML = lista.map((p, i) => `<article class="prod" data-id="${p.id}" style="--i:${i};--dot:${CATS[p.cat].dot}">
-      <div class="prod__top"><i></i><span class="prod__cat">${CATS[p.cat].c}</span></div>
-      <p class="prod__n">${esc(p.nombre)}</p>
+  /* lista completa de medicamentos (catalogo.js): se descarga solo cuando el visitante se acerca a «Arma tu pedido» */
+  const MED = [];
+  let TODO = PRODUCTOS, medEstado = 0; // 0 sin pedir · 1 cargando · 2 lista · 3 error
+  const medCbs = [];
+  function cargarMedicamentos(cb) {
+    if (cb && !medCbs.includes(cb)) medCbs.push(cb);
+    if (medEstado === 3) medEstado = 0;
+    if (medEstado === 2) { medCbs.splice(0).forEach((f) => f()); return; }
+    if (medEstado === 1) return;
+    medEstado = 1;
+    const s = document.createElement("script");
+    s.src = "catalogo.js"; s.async = true;
+    s.onload = () => {
+      const c = window.CATALOGO_MED;
+      if (!c || !Array.isArray(c.p)) { medEstado = 3; medCbs.splice(0).forEach((f) => f()); return; }
+      c.p.forEach((x) => {
+        const p = { id: "med|" + x[0] + "|" + c.labs[x[2]], cat: "medicamentos", nombre: x[0], sus: c.sus[x[1]], lab: c.labs[x[2]] };
+        p.h = norm(p.nombre + " " + p.sus + " " + p.lab);
+        MED.push(p); PMAP[p.id] = p;
+      });
+      TODO = PRODUCTOS.concat(MED);
+      medEstado = 2; medCbs.splice(0).forEach((f) => f());
+    };
+    s.onerror = () => { medEstado = 3; s.remove(); medCbs.splice(0).forEach((f) => f()); };
+    document.head.appendChild(s);
+  }
+  function medListo() {
+    if (filtro.cat === "medicamentos" || filtro.q.trim()) render("keep"); // cambian los resultados
+    else render("pie"); // «Todo» sin búsqueda: las primeras tarjetas son las mismas; solo se actualiza el contador
+  }
+  function pedirMed() { cargarMedicamentos(medListo); }
+
+  let vista = [];
+  const haystack = (p) => p.h || (p.h = norm(p.nombre + " " + CATS[p.cat].n));
+  function filtrar() {
+    const toks = norm(filtro.q.trim()).split(/\s+/).filter(Boolean);
+    const base = filtro.cat === "medicamentos" ? MED : filtro.cat === "todo" ? TODO : PRODUCTOS.filter((p) => p.cat === filtro.cat);
+    return toks.length ? base.filter((p) => { const h = haystack(p); return toks.every((t) => h.includes(t)); }) : base;
+  }
+  const cardHTML = (p, i) => `<article class="prod" data-id="${esc(p.id)}" style="--i:${i};--dot:${CATS[p.cat].dot}">
+      <div class="prod__top"><i></i><span class="prod__cat">${CATS[p.cat].c}</span>${p.lab ? `<span class="prod__lab">${esc(p.lab)}</span>` : ""}</div>
+      <p class="prod__n">${esc(p.nombre)}${p.sus ? `<span class="prod__s">${esc(p.sus)}</span>` : ""}</p>
       <div class="prod__act"><div class="qty"><button type="button" data-act="menos" aria-label="Menos">−</button><output>1</output><button type="button" data-act="mas" aria-label="Más">+</button></div><button type="button" class="add" data-act="add">Agregar</button></div>
-    </article>`).join("");
-    resCount.textContent = lista.length ? lista.length + (lista.length === 1 ? " producto en la muestra" : " productos en la muestra") : "";
+    </article>`;
+  function pieLista() {
+    const n = vista.length, f = n.toLocaleString("es-MX"), q = filtro.q.trim();
+    let t = "";
+    if (!n) t = "";
+    else if (q) t = f + (n === 1 ? " resultado" : " resultados");
+    else if (filtro.cat === "medicamentos") t = f + " productos en la lista completa";
+    else if (filtro.cat === "todo" && medEstado === 2) t = f + " productos";
+    else t = f + (n === 1 ? " producto en la muestra" : " productos en la muestra");
+    resCount.textContent = t;
+    const resto = n - grid.children.length;
+    mas.hidden = resto <= 0;
+    if (resto > 0) mas.textContent = "Mostrar " + Math.min(PAGE, resto).toLocaleString("es-MX") + " más · quedan " + resto.toLocaleString("es-MX");
+  }
+  function render(modo) { // sin modo: reinicia la lista · "keep": conserva lo ya mostrado · "pie": solo contador y botón
+    if (!grid) return;
+    if (modo !== "keep" && modo !== "pie") filtro.lim = PAGE;
+    inyPanel.hidden = filtro.cat !== "inyecciones";
+    mas.hidden = true;
+    if (filtro.cat === "inyecciones") { grid.innerHTML = ""; vacio.hidden = true; resCount.textContent = ""; return; }
+    if (filtro.cat === "medicamentos" && medEstado !== 2) {
+      grid.innerHTML = ""; vacio.hidden = true;
+      resCount.textContent = medEstado === 3 ? "No se pudo cargar la lista. Intenta de nuevo o escríbenos por WhatsApp." : "Cargando la lista de medicamentos…";
+      return;
+    }
+    vista = filtrar();
+    const lista = vista;
+    if (modo !== "pie") grid.innerHTML = lista.slice(0, filtro.lim).map(cardHTML).join("");
+    pieLista();
     vacio.hidden = lista.length > 0;
     if (!lista.length && vacioWa) {
       const t = filtro.q.trim();
@@ -499,7 +565,7 @@ const WHATSAPP_NUMBER = "529614539418";
     an.onfinish = () => { chip.remove(); $$("[data-n]").length && bota($("#cntPanel")); bota($("#cntBar")); bota(chipPed); };
     an.oncancel = () => chip.remove();
   }
-  function lineas() { return Array.from(cart, ([id, q]) => `• ${q} × ${PMAP[id].nombre}`); }
+  function lineas() { return Array.from(cart, ([id, q]) => `• ${q} × ${PMAP[id].nombre}${PMAP[id].lab ? " (" + PMAP[id].lab + ")" : ""}`); }
   function renderCart() {
     const n = cart.size;
     $$("[data-n]").forEach((e) => (e.textContent = n));
@@ -536,9 +602,22 @@ const WHATSAPP_NUMBER = "529614539418";
     else cart.delete(id);
     renderCart();
   });
-  qIn && qIn.addEventListener("input", () => { filtro.q = qIn.value; qClear.hidden = !qIn.value; render(); });
+  qIn && qIn.addEventListener("input", () => { filtro.q = qIn.value; qClear.hidden = !qIn.value; pedirMed(); render(); });
   qClear && qClear.addEventListener("click", () => { qIn.value = ""; filtro.q = ""; qClear.hidden = true; render(); qIn.focus(); });
-  tabs.forEach((b) => b.addEventListener("click", () => { setCat(b.dataset.cat); render(); }));
+  tabs.forEach((b) => b.addEventListener("click", () => { setCat(b.dataset.cat); if (b.dataset.cat === "medicamentos") pedirMed(); render(); }));
+  mas && mas.addEventListener("click", () => {
+    const desde = grid.children.length; // lo que ya está en pantalla
+    filtro.lim = desde + PAGE;
+    grid.insertAdjacentHTML("beforeend", vista.slice(desde, filtro.lim).map((p, i) => cardHTML(p, i)).join(""));
+    pieLista();
+  });
+  (() => { // descarga la lista completa un poco antes de que el visitante llegue a «Arma tu pedido»
+    const sec = $("#pedido"); if (!sec) return;
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); pedirMed(); } }, { rootMargin: "1200px 0px" });
+      io.observe(sec);
+    } else addEventListener("load", () => setTimeout(pedirMed, 1500));
+  })();
   mpSend && mpSend.addEventListener("click", () => {
     if (!cart.size || !WHATSAPP_NUMBER) return;
     let m = "Hola Distribuciones Cocodrilo 👋 Quiero hacer este pedido:\n" + lineas().join("\n");

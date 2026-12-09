@@ -33,9 +33,9 @@
 {"@type":"Question","name":"¿Tienen tienda o mostrador?","acceptedAnswer":{"@type":"Answer","text":"Somos un almacén de distribución: no atendemos en mostrador. Todo se maneja por pedido y la forma más rápida es por WhatsApp."} },
 {"@type":"Question","name":"¿Cómo hago un pedido?","acceptedAnswer":{"@type":"Answer","text":"Arma tu lista en esta página y envíala por WhatsApp con un clic. También puedes escribirnos directamente lo que necesitas."} },
 {"@type":"Question","name":"¿Puedo pagar en la página?","acceptedAnswer":{"@type":"Answer","text":"No. La página es para armar tu pedido; el pedido se confirma por WhatsApp."} },
-{"@type":"Question","name":"¿Tienen el catálogo completo?","acceptedAnswer":{"@type":"Answer","text":"Aquí mostramos una muestra de lo que surtimos. Pide el catálogo completo por WhatsApp y te lo compartimos."} },
+{"@type":"Question","name":"¿Tienen el catálogo completo?","acceptedAnswer":{"@type":"Answer","text":"La pestaña Medicamentos de Arma tu pedido trae nuestra lista completa de farmacia. De abarrotes, hogar y demás mostramos una muestra: pide el catálogo completo por WhatsApp y te lo compartimos."} },
 {"@type":"Question","name":"¿Hacen entregas? ¿A qué zonas?","acceptedAnswer":{"@type":"Answer","text":"Distribuimos a negocios fuera del almacén. Escríbenos tu ubicación y te confirmamos si llegamos a tu zona."} },
-{"@type":"Question","name":"¿Por qué no veo productos de prescripción?","acceptedAnswer":{"@type":"Answer","text":"Mostramos una muestra de productos de uso general. Para productos de prescripción o presentaciones específicas, consúltanos por WhatsApp."} }
+{"@type":"Question","name":"¿Cómo confirmo si tienen un producto?","acceptedAnswer":{"@type":"Answer","text":"Búscalo en Arma tu pedido por nombre, sustancia o laboratorio. Para confirmar existencia, presentación o disponibilidad, consúltanos por WhatsApp."} }
 ]}
 </script>
 </head>
@@ -49,8 +49,8 @@
   <div class="loader__bg">
     <div class="loader__centro">
       <div class="loader__logo">
-        <img class="loader__base" src="assets/logo.png" alt="" width="597" height="253">
-        <div class="loader__fill" id="lfill"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="597" height="253"></div>
+        <img class="loader__base" src="assets/logo.png" alt="" width="720" height="370">
+        <div class="loader__fill" id="lfill"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="720" height="370"></div>
       </div>
       <div class="loader__num" id="lcount">000 %</div>
       <div class="loader__msg" id="lmsg">ACOMODANDO ABARROTES</div>
@@ -64,7 +64,7 @@
 <!-- ============ ENCABEZADO ============ -->
 <header id="hdr" class="hdr">
   <div class="hdr__in">
-    <a class="hdr__logo" href="#inicio" aria-label="Distribuciones Cocodrilo, inicio"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="597" height="253"></a>
+    <a class="hdr__logo" href="#inicio" aria-label="Distribuciones Cocodrilo, inicio"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="720" height="370"></a>
     <nav class="hdr__nav" aria-label="Principal">
       <a href="#departamentos">Departamentos</a>
       <a href="#pedido">Arma tu pedido</a>
@@ -474,7 +474,7 @@
       <div class="ped__main">
         <div class="buscador">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <input id="q" type="search" placeholder="Busca: electrolit, aceite, foco…" autocomplete="off" aria-label="Buscar producto">
+          <input id="q" type="search" placeholder="Busca: electrolit, paracetamol, foco…" autocomplete="off" aria-label="Buscar producto por nombre, sustancia o laboratorio">
           <button type="button" id="qClear" aria-label="Limpiar búsqueda" hidden>×</button>
         </div>
         <div class="tabs" id="tabs" role="group" aria-label="Departamentos">
@@ -482,6 +482,7 @@
           <button type="button" data-cat="abarrotes" aria-pressed="false">Abarrotes, sueros y aguas</button>
           <button type="button" data-cat="aceites" aria-pressed="false">Aceites y lociones</button>
           <button type="button" data-cat="farmacia" aria-pressed="false">Farmacia general</button>
+          <button type="button" data-cat="medicamentos" aria-pressed="false">Medicamentos</button>
           <button type="button" data-cat="jarabes" aria-pressed="false">Jarabes</button>
           <button type="button" data-cat="panales" aria-pressed="false">Pañales y cuidado</button>
           <button type="button" data-cat="hogar" aria-pressed="false">Hogar y ferretería</button>
@@ -489,6 +490,7 @@
         </div>
         <p class="estado-res" id="resCount" aria-live="polite"></p>
         <div class="grid-prod" id="gridProd"></div>
+        <button type="button" class="mas" id="mas" hidden>Mostrar más</button>
         <div class="vacio" id="vacio" hidden>
           <p>No está en la muestra, pero puede que lo tengamos. Pregúntanos.</p>
           <a class="btn btn--lima" id="vacioWa" href="#contacto" data-wa=""><span>Preguntar por WhatsApp</span><i class="arr" aria-hidden="true">→</i></a>
@@ -520,6 +522,47 @@
   </div>
   <div class="sheet-bk" id="sheetBk"></div>
   <button type="button" class="barra-ped" id="barraPed" aria-label="Abrir mi pedido"><span>Mi pedido · <b data-n>0</b> productos</span><span class="cnt-b" id="cntBar" data-n>0</span></button>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section class="sec labs" id="laboratorios" aria-labelledby="t-labs">
+  <div class="wrap centro">
+    <p class="etq reveal">Laboratorios</p>
+    <h2 id="t-labs" class="reveal">Los laboratorios que surtimos.</h2>
+    <p class="lead reveal">Estas son algunas de las marcas que encuentras con nosotros. ¿No ves la que buscas? Pregúntanos por WhatsApp.</p>
+  </div>
+  <div class="wrap">
+    <ul class="labs__grid">
+        <li class="reveal" style="--i:0"><img src="assets/labs/avitus.webp" alt="Ávitus" width="206" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:1"><img src="assets/labs/amsa.webp" alt="AMSA Laboratorios" width="266" height="97" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:2"><img src="assets/labs/alpharma.webp" alt="Alpharma Laboratorios" width="265" height="83" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:3"><img src="assets/labs/avivia.webp" alt="Avivia Pharma" width="145" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:4"><img src="assets/labs/bausch-lomb.webp" alt="Bausch + Lomb" width="300" height="47" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:5"><img src="assets/labs/biomep.webp" alt="Biomep" width="154" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:6"><img src="assets/labs/biomiral.webp" alt="Biomiral" width="265" height="95" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:0"><img src="assets/labs/bruluart.webp" alt="Grupo Bruluart" width="235" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:1"><img src="assets/labs/farmiral.webp" alt="Farmiral" width="264" height="116" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:2"><img src="assets/labs/gelpharma.webp" alt="Gelpharma" width="265" height="143" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:3"><img src="assets/labs/maver.webp" alt="Maver" width="216" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:4"><img src="assets/labs/loeffler.webp" alt="Loeffler" width="207" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:5"><img src="assets/labs/mavi.webp" alt="Mavi Farmacéutica" width="267" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:6"><img src="assets/labs/neolpharma.webp" alt="Neolpharma" width="295" height="117" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:0"><img src="assets/labs/pharmacaps.webp" alt="Pharmacaps" width="243" height="73" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:1"><img src="assets/labs/prudence.webp" alt="Prudence" width="152" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:2"><img src="assets/labs/psicofarma.webp" alt="Psicofarma" width="152" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:3"><img src="assets/labs/quifa.webp" alt="Quifa" width="293" height="115" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:4"><img src="assets/labs/quirmex.webp" alt="Quirmex" width="295" height="109" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:5"><img src="assets/labs/raam.webp" alt="RAAM" width="127" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:6"><img src="assets/labs/randall.webp" alt="Randall Laboratories" width="300" height="129" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:0"><img src="assets/labs/serral.webp" alt="Laboratorios Serral" width="203" height="150" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:1"><img src="assets/labs/novag.webp" alt="Novag" width="266" height="127" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:2"><img src="assets/labs/solfran.webp" alt="Solfrán Laboratorios" width="265" height="122" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:3"><img src="assets/labs/sons.webp" alt="Laboratorios Química Son's" width="265" height="141" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:4"><img src="assets/labs/wandel.webp" alt="Farmacéutica Wandel" width="295" height="116" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:5"><img src="assets/labs/wermar.webp" alt="Wermar Pharmaceuticals" width="295" height="86" loading="lazy" decoding="async"></li>
+        <li class="reveal" style="--i:6"><img src="assets/labs/ultra.webp" alt="Ultra Laboratorios" width="169" height="150" loading="lazy" decoding="async"></li>
+    </ul>
+  </div>
 </section>
 
 <!-- ============ S8 CÓMO PEDIR ============ -->
@@ -609,9 +652,9 @@
       <details class="reveal"><summary>¿Tienen tienda o mostrador?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Somos un almacén de distribución: no atendemos en mostrador. Todo se maneja por pedido y la forma más rápida es por WhatsApp.</p></div></div></details>
       <details class="reveal"><summary>¿Cómo hago un pedido?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Arma tu lista en esta página y envíala por WhatsApp con un clic. También puedes escribirnos directamente lo que necesitas.</p></div></div></details>
       <details class="reveal"><summary>¿Puedo pagar en la página?<i aria-hidden="true"></i></summary><div class="fb"><div><p>No. La página es para armar tu pedido; el pedido se confirma por WhatsApp.</p></div></div></details>
-      <details class="reveal"><summary>¿Tienen el catálogo completo?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Aquí mostramos una muestra de lo que surtimos. Pide el catálogo completo por WhatsApp y te lo compartimos.</p></div></div></details>
+      <details class="reveal"><summary>¿Tienen el catálogo completo?<i aria-hidden="true"></i></summary><div class="fb"><div><p>La pestaña «Medicamentos» de «Arma tu pedido» trae nuestra lista completa de farmacia. De abarrotes, hogar y demás mostramos una muestra: pide el catálogo completo por WhatsApp y te lo compartimos.</p></div></div></details>
       <details class="reveal"><summary>¿Hacen entregas? ¿A qué zonas?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Distribuimos a negocios fuera del almacén. Escríbenos tu ubicación y te confirmamos si llegamos a tu zona.</p></div></div></details>
-      <details class="reveal"><summary>¿Por qué no veo productos de prescripción?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Mostramos una muestra de productos de uso general. Para productos de prescripción o presentaciones específicas, consúltanos por WhatsApp.</p></div></div></details>
+      <details class="reveal"><summary>¿Cómo confirmo si tienen un producto?<i aria-hidden="true"></i></summary><div class="fb"><div><p>Búscalo en «Arma tu pedido» por nombre, sustancia o laboratorio. Para confirmar existencia, presentación o disponibilidad, consúltanos por WhatsApp.</p></div></div></details>
       <a class="btn btn--tinta reveal" data-wa="Hola, me quedó una duda" href="#contacto"><span>Me quedó una duda, pregunto por WhatsApp</span><i class="arr" aria-hidden="true">→</i></a>
     </div>
   </div>
@@ -658,7 +701,7 @@
 <footer class="foot">
   <div class="wrap foot__grid">
     <div class="foot__marca">
-      <a class="pastilla" href="#inicio" aria-label="Distribuciones Cocodrilo"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="597" height="253" loading="lazy"></a>
+      <a class="pastilla" href="#inicio" aria-label="Distribuciones Cocodrilo"><img src="assets/logo.png" alt="Distribuciones Cocodrilo" width="720" height="370" loading="lazy"></a>
       <p>Almacén y distribución para tu tienda</p>
     </div>
     <nav aria-label="Pie de página">
